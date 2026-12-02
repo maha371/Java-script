@@ -20,8 +20,24 @@ function isPalindrome(str){
 }
 console.log(isPalindrome("Madam"));             
 console.log(isPalindrome("Never Odd Or Even"));  
-console.log(isPalindrome("Hello"));    
-
+console.log(isPalindrome("Hello"));  
+//palindrome without using reverse
+function isPalindrome(str){
+let i=0;
+  let j=str.length-1;
+  while(i<j){
+    if(str[i] != str[j]){
+      return false;
+    }
+   
+    i++;
+    j--;
+  }
+  return true;
+}
+console.log(isPalindrome("madam")) // true
+console.log(isPalindrome("hello")) // false
+console.log(isPalindrome("level")) // true())
 //count the vowels in string
 function countVowels(str){
     const vowels = ['a','e','i','o','u'];
