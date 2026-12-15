@@ -317,3 +317,21 @@ function isPalindrome(str){
     return str == str.split('').reverse().join('');
 }
 console.log(validPalindrome("aba"));
+
+function oddEven(input){
+const {even, odd} = input.reduce(
+    (acc,num)=>{
+        if(num%2===0){
+            acc.even.push(num)
+        }
+        else {
+            acc.odd.push(num)
+        }
+   return acc;
+    }     
+   ,{even:[], odd:[]}
+) 
+    return `Even:[${even.join(",")}]\nodd:[${odd.join(",")}]`;
+    
+}
+console.log(oddEven([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]))
