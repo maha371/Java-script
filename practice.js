@@ -335,3 +335,13 @@ const {even, odd} = input.reduce(
     
 }
 console.log(oddEven([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]))
+
+function missingNumber(nums) {
+  const n = nums.length + 1;
+  const expectedSum = (n * (n + 1)) / 2;
+  const actualSum = nums.reduce((acc, num) => acc + num, 0);
+  return expectedSum - actualSum;
+}
+
+console.log(missingNumber([1, 2, 4, 5, 6])); // 3 (expected 21 - actual 18)
+console.log(missingNumber([1, 2, 3, 5]));    // 4 (expected 15 - actual 11)
