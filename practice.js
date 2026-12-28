@@ -393,8 +393,25 @@ var groupAnagrams = function(strs) {
         }
 
         map.get(key).push(str);
+
     }
 
+function removeDuplicate(items){
+  const map = new Map();
+  for(const item of items){
+    if(!map.has(item.id)){
+      map.set(item.id, item)
+    }
+  }
+  return Array.from(map.values());
+}
+console.log(removeDuplicate([
+  { id: 1, name: "Maha" },
+  { id: 2, name: "Arun" },
+  { id: 1, name: "Maha" },
+  { id: 3, name: "Priya" },
+  { id: 2, name: "Arun" }
+]))
     return Array.from(map.values());
 };
 console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
