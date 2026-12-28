@@ -21,6 +21,28 @@ function isPalindrome(str){
 console.log(isPalindrome("Madam"));             
 console.log(isPalindrome("Never Odd Or Even"));  
 console.log(isPalindrome("Hello"));  
+
+function palindrome(str){
+let i=0;
+    let j=str.length-1;
+    while(i<j){
+            while(i<j && !/[a-z0-9]/i.test(str[i])){
+            i++;
+        }
+         while(i<j && !/[a-z0-9]/i.test(str[j])){
+             j--;
+         }
+     if (str[i].toLowerCase() !== str[j].toLowerCase()) {
+            return false;
+        }
+i++;
+        j--;
+    }
+    
+    
+    return true;
+}
+console.log(palindrome("A man, a plan, a canal: Panama"))
 //palindrome without using reverse
 function isPalindrome(str){
 let i=0;
